@@ -1,0 +1,7 @@
+*.mwb.bak
+*.mwb~
+*.log
+.env
+.vscode/
+Thumbs.db
+.DS_Store
