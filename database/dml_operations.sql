@@ -1,5 +1,5 @@
 -- DML examples using the sample data.
--- Run in a test database after loading sample_data.sql.
+-- Run in `waste_management` after loading schema.sql and sample_data.sql.
 USE `waste_management`;
 
 START TRANSACTION;

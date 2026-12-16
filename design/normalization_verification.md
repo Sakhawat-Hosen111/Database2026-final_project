@@ -80,7 +80,7 @@ Normalization does not automatically enforce all operational rules. The current 
 
 The documented rules limiting active schedules to one per request, preventing recycling of non-recyclable waste and limiting total recycled weight to actual collected weight require additional cross-row or cross-table enforcement. Request and schedule status consistency, chronological consistency and operational capacity limits likewise need validation or coordinated application/transaction logic. These rules are not unconditional functional dependencies that invalidate BCNF in the FD model above.
 
-Sample-data validation previously returned zero violations for six checks, but passing a finite dataset does not prove that all future writes will satisfy those rules. No schema changes are proposed in this verification.
+The submitted files do not include the SQL statements or execution output for the six validation checks, so this document does not claim a verified zero-violation result. Before final submission, run and retain evidence for the relevant business-rule checks. Even if the current sample data passes those checks, a finite dataset does not prove that all future writes will satisfy the rules. No schema changes are proposed in this verification.
 
 ## 9. Conclusion
 

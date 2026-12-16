@@ -1,5 +1,7 @@
 -- Sample data for waste management (155 records).
--- Run once after schema.sql on empty tables. Roll back on error.
+-- Run once after schema.sql on empty tables.
+-- If any statement fails, stop execution and run ROLLBACK manually before retrying.
+-- This plain SQL script does not contain an automatic error handler.
 USE `waste_management`;
 
 START TRANSACTION;
