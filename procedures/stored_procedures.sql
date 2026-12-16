@@ -1,11 +1,11 @@
+
 USE waste_management;
 
+DELIMITER //
 
 -- PROCEDURE 1: RETRIEVE RESIDENT COLLECTION HISTORY
 
-DROP PROCEDURE IF EXISTS sp_resident_collection_history;
-
-DELIMITER //
+DROP PROCEDURE IF EXISTS sp_resident_collection_history//
 
 CREATE PROCEDURE sp_resident_collection_history(
     IN p_resident_id INT
@@ -53,9 +53,10 @@ BEGIN
 
 END//
 
+
 -- PROCEDURE 2: RETRIEVE COLLECTION DETAILS BY REQUEST ID
 
-DROP PROCEDURE IF EXISTS sp_collection_details;
+DROP PROCEDURE IF EXISTS sp_collection_details//
 
 CREATE PROCEDURE sp_collection_details(
     IN p_request_id INT
@@ -117,9 +118,10 @@ BEGIN
 
 END//
 
+
 -- PROCEDURE 3: GENERATE RECYCLING CENTER SUMMARY
 
-DROP PROCEDURE IF EXISTS sp_recycling_center_summary;
+DROP PROCEDURE IF EXISTS sp_recycling_center_summary//
 
 CREATE PROCEDURE sp_recycling_center_summary(
     IN p_center_id INT
@@ -171,7 +173,7 @@ END//
 
 -- PROCEDURE 4: GENERATE WASTE COLLECTION SUMMARY BY CATEGORY
 
-DROP PROCEDURE IF EXISTS sp_category_collection_summary;
+DROP PROCEDURE IF EXISTS sp_category_collection_summary//
 
 CREATE PROCEDURE sp_category_collection_summary(
     IN p_category_id INT
@@ -226,6 +228,5 @@ BEGIN
     ORDER BY total_collected_weight DESC;
 
 END//
-
 
 DELIMITER ;

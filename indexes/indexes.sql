@@ -8,7 +8,7 @@ USE waste_management;
 
 SHOW INDEX FROM residents;
 SHOW INDEX FROM employees;
-SHOW INDEX FROM vehicles
+SHOW INDEX FROM vehicles;
 SHOW INDEX FROM waste_categories;
 SHOW INDEX FROM collection_requests;
 SHOW INDEX FROM collection_schedules;
