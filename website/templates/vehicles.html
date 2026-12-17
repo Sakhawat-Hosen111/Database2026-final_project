@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Vehicles | WasteFlow{% endblock %}
+{% block page_title %}Vehicles{% endblock %}
+{% block subtitle %}Register collection vehicles and update their availability.{% endblock %}
+{% block content %}
+<div class="module-grid">
+    <section class="module-card">
+        <h2>{{ 'Edit vehicle' if selected else 'Add vehicle' }}</h2>
+        <form method="post" class="module-form">
+            <input type="hidden" name="vehicle_id" value="{{ selected.vehicle_id if selected else '' }}">
+            <label>Registration number<input name="registration_number" maxlength="30" required value="{{ selected.registration_number if selected else '' }}"></label>
+            <label>Vehicle type<input name="vehicle_type" maxlength="50" required value="{{ selected.vehicle_type if selected else '' }}"></label>
+            <label>Capacity (kg)<input type="number" name="capacity_kg" min="0.01" step="0.01" required value="{{ selected.capacity_kg if selected else '' }}"></label>
+            <label>Status<select name="status">{% for status in ['Available', 'In Use', 'Maintenance'] %}<option {{ 'selected' if selected and selected.status == status else '' }}>{{ status }}</option>{% endfor %}</select></label>
+            <div class="form-actions"><button class="primary-button">{{ 'Save changes' if selected else 'Add vehicle' }}</button>{% if selected %}<a href="{{ url_for('vehicles.index') }}">Cancel</a>{% endif %}</div>
+        </form>
+    </section>
+    <section class="module-card module-wide">
+        <div class="module-card-heading"><h2>Vehicle list</h2><span>{{ vehicles|length }} records</span></div>
+        <div class="table-scroll"><table class="module-table"><thead><tr><th>ID</th><th>Registration</th><th>Type</th><th>Capacity (kg)</th><th>Status</th><th></th></tr></thead><tbody>
+        {% for row in vehicles %}<tr><td>{{ row.vehicle_id }}</td><td>{{ row.registration_number }}</td><td>{{ row.vehicle_type }}</td><td>{{ row.capacity_kg }}</td><td>{{ row.status }}</td><td><a href="?edit={{ row.vehicle_id }}">Edit</a></td></tr>{% else %}<tr><td colspan="6">No vehicles found.</td></tr>{% endfor %}
+        </tbody></table></div>
+    </section>
+</div>
+{% endblock %}

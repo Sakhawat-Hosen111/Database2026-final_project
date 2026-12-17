@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Residents | WasteFlow{% endblock %}
+{% block page_title %}Residents{% endblock %}
+{% block subtitle %}Register residents and maintain their contact details.{% endblock %}
+{% block content %}
+<div class="module-grid">
+    <section class="module-card">
+        <h2>{{ 'Edit resident' if selected else 'Add resident' }}</h2>
+        <form method="post" class="module-form">
+            <input type="hidden" name="resident_id" value="{{ selected.resident_id if selected else '' }}">
+            <label>Full name<input name="full_name" maxlength="100" required value="{{ selected.full_name if selected else '' }}"></label>
+            <label>Phone<input name="phone" maxlength="20" required value="{{ selected.phone if selected else '' }}"></label>
+            <label>Email <span>(optional)</span><input type="email" name="email" maxlength="100" value="{{ selected.email if selected and selected.email else '' }}"></label>
+            <label>Address<input name="address" maxlength="255" required value="{{ selected.address if selected else '' }}"></label>
+            <div class="form-actions"><button class="primary-button">{{ 'Save changes' if selected else 'Add resident' }}</button>{% if selected %}<a href="{{ url_for('residents.index') }}">Cancel</a>{% endif %}</div>
+        </form>
+    </section>
+    <section class="module-card module-wide">
+        <div class="module-card-heading"><h2>Resident list</h2><span>{{ residents|length }} records</span></div>
+        <div class="table-scroll"><table class="module-table"><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Address</th><th></th></tr></thead><tbody>
+        {% for row in residents %}<tr><td>{{ row.resident_id }}</td><td>{{ row.full_name }}</td><td>{{ row.phone }}</td><td>{{ row.email or '—' }}</td><td>{{ row.address }}</td><td><a href="?edit={{ row.resident_id }}">Edit</a></td></tr>{% else %}<tr><td colspan="6">No residents found.</td></tr>{% endfor %}
+        </tbody></table></div>
+    </section>
+</div>
+{% endblock %}

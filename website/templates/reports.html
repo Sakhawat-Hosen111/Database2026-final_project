@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Reports | WasteFlow{% endblock %}
+{% block page_title %}Reports{% endblock %}
+{% block subtitle %}Review collection and recycling totals from the database.{% endblock %}
+{% block content %}
+<section class="summary-grid">
+    <article class="summary-card"><span>Residents</span><strong>{{ summary.total_residents }}</strong></article>
+    <article class="summary-card"><span>Collection requests</span><strong>{{ summary.total_requests }}</strong></article>
+    <article class="summary-card"><span>Collected weight</span><strong>{{ '%.2f'|format(summary.collected_kg) }} kg</strong></article>
+    <article class="summary-card"><span>Recycled weight</span><strong>{{ '%.2f'|format(summary.recycled_kg) }} kg</strong></article>
+</section>
+<div class="module-grid report-grid">
+    <section class="module-card">
+        <h2>Collection by category</h2>
+        <div class="table-scroll"><table class="module-table"><thead><tr><th>Category</th><th>Collections</th><th>Collected kg</th></tr></thead><tbody>{% for row in categories %}<tr><td>{{ row.category_name }}</td><td>{{ row.collections }}</td><td>{{ '%.2f'|format(row.collected_kg) }}</td></tr>{% else %}<tr><td colspan="3">No data found.</td></tr>{% endfor %}</tbody></table></div>
+    </section>
+    <section class="module-card">
+        <h2>Recycling by center</h2>
+        <div class="table-scroll"><table class="module-table"><thead><tr><th>Center</th><th>Batches</th><th>Recycled kg</th></tr></thead><tbody>{% for row in centers %}<tr><td>{{ row.center_name }}</td><td>{{ row.batches }}</td><td>{{ '%.2f'|format(row.recycled_kg) }}</td></tr>{% else %}<tr><td colspan="3">No data found.</td></tr>{% endfor %}</tbody></table></div>
+    </section>
+</div>
+{% endblock %}

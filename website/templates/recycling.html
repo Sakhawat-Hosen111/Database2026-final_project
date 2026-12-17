@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Recycling | WasteFlow{% endblock %}
+{% block page_title %}Recycling Management{% endblock %}
+{% block subtitle %}Record recycled waste and maintain recycling center details.{% endblock %}
+{% block content %}
+<div class="module-grid">
+    <section class="module-card">
+        <h2>Add recycling record</h2>
+        <form method="post" action="{{ url_for('recycling.add_record') }}" class="module-form">
+            <label>Collection<select name="collection_id" required><option value="">Choose collection</option>{% for row in collections %}<option value="{{ row.collection_id }}">#{{ row.collection_id }} — {{ row.full_name }} ({{ row.actual_weight_kg }} kg)</option>{% endfor %}</select></label>
+            <label>Recycling center<select name="center_id" required><option value="">Choose center</option>{% for row in centers %}<option value="{{ row.center_id }}">{{ row.center_name }}</option>{% endfor %}</select></label>
+            <label>Employee<select name="employee_id" required><option value="">Choose employee</option>{% for row in employees %}<option value="{{ row.employee_id }}">{{ row.full_name }}</option>{% endfor %}</select></label>
+            <label>Recycling date<input type="date" name="recycling_date" required></label>
+            <label>Recycled weight (kg)<input type="number" name="recycled_weight_kg" min="0.01" step="0.01" required></label>
+            <label>Remarks <span>(optional)</span><input name="remarks" maxlength="255"></label>
+            <button class="primary-button">Save recycling record</button>
+        </form>
+    </section>
+    <section class="module-card">
+        <h2>Add recycling center</h2>
+        <form method="post" action="{{ url_for('recycling.add_center') }}" class="module-form">
+            <label>Center name<input name="center_name" maxlength="100" required></label>
+            <label>Location<input name="location" maxlength="255" required></label>
+            <label>Daily capacity (kg)<input type="number" name="daily_capacity_kg" min="0.01" step="0.01" required></label>
+            <label>Contact number<input name="contact_number" maxlength="20" required></label>
+            <button class="primary-button">Add center</button>
+        </form>
+        <h3 class="subheading">Recycling centers</h3>
+        <div class="table-scroll"><table class="module-table"><thead><tr><th>Center</th><th>Capacity kg/day</th></tr></thead><tbody>{% for row in centers %}<tr><td>{{ row.center_name }}</td><td>{{ row.daily_capacity_kg }}</td></tr>{% else %}<tr><td colspan="2">No centers found.</td></tr>{% endfor %}</tbody></table></div>
+    </section>
+    <section class="module-card module-wide">
+        <div class="module-card-heading"><h2>Recycling records</h2><span>{{ records|length }} records</span></div>
+        <div class="table-scroll"><table class="module-table"><thead><tr><th>ID</th><th>Collection</th><th>Center</th><th>Employee</th><th>Date</th><th>Recycled kg</th></tr></thead><tbody>
+        {% for row in records %}<tr><td>{{ row.recycling_id }}</td><td>#{{ row.collection_id }}</td><td>{{ row.center_name }}</td><td>{{ row.employee_name }}</td><td>{{ row.recycling_date }}</td><td>{{ row.recycled_weight_kg }}</td></tr>{% else %}<tr><td colspan="6">No recycling records found.</td></tr>{% endfor %}
+        </tbody></table></div>
+    </section>
+</div>
+{% endblock %}

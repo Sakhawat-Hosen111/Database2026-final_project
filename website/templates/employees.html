@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Employees | WasteFlow{% endblock %}
+{% block page_title %}Employees{% endblock %}
+{% block subtitle %}Maintain employee contact details and job roles.{% endblock %}
+{% block content %}
+<div class="module-grid">
+    <section class="module-card">
+        <h2>{{ 'Edit employee' if selected else 'Add employee' }}</h2>
+        <form method="post" class="module-form">
+            <input type="hidden" name="employee_id" value="{{ selected.employee_id if selected else '' }}">
+            <label>Full name<input name="full_name" maxlength="100" required value="{{ selected.full_name if selected else '' }}"></label>
+            <label>Phone<input name="phone" maxlength="20" required value="{{ selected.phone if selected else '' }}"></label>
+            <label>Job role<input name="job_role" maxlength="50" required value="{{ selected.job_role if selected else '' }}"></label>
+            <label>Hire date<input type="date" name="hire_date" required value="{{ selected.hire_date if selected else '' }}"></label>
+            <div class="form-actions"><button class="primary-button">{{ 'Save changes' if selected else 'Add employee' }}</button>{% if selected %}<a href="{{ url_for('employees.index') }}">Cancel</a>{% endif %}</div>
+        </form>
+    </section>
+    <section class="module-card module-wide">
+        <div class="module-card-heading"><h2>Employee list</h2><span>{{ employees|length }} records</span></div>
+        <div class="table-scroll"><table class="module-table"><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Job role</th><th>Hire date</th><th></th></tr></thead><tbody>
+        {% for row in employees %}<tr><td>{{ row.employee_id }}</td><td>{{ row.full_name }}</td><td>{{ row.phone }}</td><td>{{ row.job_role }}</td><td>{{ row.hire_date }}</td><td><a href="?edit={{ row.employee_id }}">Edit</a></td></tr>{% else %}<tr><td colspan="6">No employees found.</td></tr>{% endfor %}
+        </tbody></table></div>
+    </section>
+</div>
+{% endblock %}
