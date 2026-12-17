@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Scheduling | WasteFlow{% endblock %}
+{% block page_title %}Scheduling{% endblock %}
+{% block subtitle %}Assign a pending request, an employee and an available vehicle.{% endblock %}
+{% block content %}
+<div class="module-grid">
+    <section class="module-card">
+        <h2>Create schedule</h2>
+        <form method="post" class="module-form">
+            <label>Pending request<select name="request_id" required><option value="">Choose request</option>{% for row in requests %}<option value="{{ row.request_id }}">#{{ row.request_id }} — {{ row.pickup_address }}</option>{% endfor %}</select></label>
+            <label>Employee<select name="employee_id" required><option value="">Choose employee</option>{% for row in employees %}<option value="{{ row.employee_id }}">{{ row.full_name }}</option>{% endfor %}</select></label>
+            <label>Available vehicle<select name="vehicle_id" required><option value="">Choose vehicle</option>{% for row in vehicles %}<option value="{{ row.vehicle_id }}">{{ row.registration_number }}</option>{% endfor %}</select></label>
+            <label>Scheduled date and time<input type="datetime-local" name="scheduled_at" required></label>
+            <button class="primary-button">Save schedule</button>
+        </form>
+    </section>
+    <section class="module-card module-wide">
+        <div class="module-card-heading"><h2>Schedule list</h2><span>{{ schedules|length }} records</span></div>
+        <div class="table-scroll"><table class="module-table"><thead><tr><th>ID</th><th>Resident</th><th>Employee</th><th>Vehicle</th><th>Scheduled at</th><th>Status</th></tr></thead><tbody>
+        {% for row in schedules %}<tr><td>{{ row.schedule_id }}</td><td>{{ row.full_name }}</td><td>{{ row.employee_name }}</td><td>{{ row.registration_number }}</td><td>{{ row.scheduled_at }}</td><td>{{ row.status }}</td></tr>{% else %}<tr><td colspan="6">No schedules found.</td></tr>{% endfor %}
+        </tbody></table></div>
+    </section>
+</div>
+{% endblock %}

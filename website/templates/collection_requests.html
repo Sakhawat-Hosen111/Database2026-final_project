@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Collection Requests | WasteFlow{% endblock %}
+{% block page_title %}Collection Requests{% endblock %}
+{% block subtitle %}Create a resident request and follow its current status.{% endblock %}
+{% block content %}
+<div class="module-grid">
+    <section class="module-card">
+        <h2>New request</h2>
+        <form method="post" class="module-form">
+            <label>Resident<select name="resident_id" required><option value="">Choose resident</option>{% for row in residents %}<option value="{{ row.resident_id }}">{{ row.full_name }}</option>{% endfor %}</select></label>
+            <label>Waste category<select name="category_id" required><option value="">Choose category</option>{% for row in categories %}<option value="{{ row.category_id }}">{{ row.category_name }}</option>{% endfor %}</select></label>
+            <label>Pickup address<input name="pickup_address" maxlength="255" required></label>
+            <label>Estimated weight (kg)<input type="number" name="estimated_weight_kg" min="0.01" step="0.01" required></label>
+            <button class="primary-button">Create request</button>
+        </form>
+    </section>
+    <section class="module-card module-wide">
+        <div class="module-card-heading"><h2>Request list</h2><span>{{ requests|length }} records</span></div>
+        <div class="table-scroll"><table class="module-table"><thead><tr><th>ID</th><th>Resident</th><th>Category</th><th>Pickup address</th><th>Est. kg</th><th>Date</th><th>Status</th></tr></thead><tbody>
+        {% for row in requests %}<tr><td>{{ row.request_id }}</td><td>{{ row.full_name }}</td><td>{{ row.category_name }}</td><td>{{ row.pickup_address }}</td><td>{{ row.estimated_weight_kg }}</td><td>{{ row.request_date }}</td><td>{{ row.status }}</td></tr>{% else %}<tr><td colspan="7">No requests found.</td></tr>{% endfor %}
+        </tbody></table></div>
+    </section>
+</div>
+{% endblock %}
