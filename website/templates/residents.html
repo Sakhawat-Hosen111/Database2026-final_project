@@ -6,7 +6,7 @@
 <div class="module-grid">
     <section class="module-card">
         <h2>{{ 'Edit resident' if selected else 'Add resident' }}</h2>
-        <form method="post" class="module-form">
+        <form method="post" class="module-form"> <!-- sends resident data to backend -->
             <input type="hidden" name="resident_id" value="{{ selected.resident_id if selected else '' }}">
             <label>Full name<input name="full_name" maxlength="100" required value="{{ selected.full_name if selected else '' }}"></label>
             <label>Phone<input name="phone" maxlength="20" required value="{{ selected.phone if selected else '' }}"></label>
