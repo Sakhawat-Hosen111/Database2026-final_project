@@ -2,7 +2,7 @@ from flask import Blueprint, flash, redirect, render_template, request, url_for
 from mysql.connector import Error
 from db import execute, fetch_all, fetch_one
 
-bp = Blueprint("residents", __name__, url_prefix="/residents")
+bp = Blueprint("residents", __name__, url_prefix="/residents") # add resident management
 
 
 # Add a resident or update the selected resident.
@@ -19,14 +19,14 @@ def index():
             flash("Name, phone and address are required.", "error")
         else:
             try:
-                if resident_id:
+                if resident_id: #Update resident if resident_id is provided, otherwise add new resident
                     execute(
                         "UPDATE residents SET full_name=%s, phone=%s, email=%s, address=%s WHERE resident_id=%s",
                         (name, phone, email, address, resident_id),
                     )
                     flash("Resident updated.", "success")
                 else:
-                    execute(
+                    execute( #add new resident
                         "INSERT INTO residents (full_name, phone, email, address) VALUES (%s, %s, %s, %s)",
                         (name, phone, email, address),
                     )

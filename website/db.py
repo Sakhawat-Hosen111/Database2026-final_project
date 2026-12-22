@@ -18,7 +18,7 @@ def connect():
             f"Missing database settings: {', '.join(missing)}"
         )
 
-    return mysql.connector.connect(
+    return mysql.connector.connect( #connect web 
         host=config["DB_HOST"],
         user=config["DB_USER"],
         password=config["DB_PASSWORD"],
@@ -42,13 +42,13 @@ def fetch_one(sql, params=()):
 
 
 # Return multiple rows for tables and reports.
-def fetch_all(sql, params=()):
+def fetch_all(sql, params=()): # run sql query
     conn = connect()
     try:
         cursor = conn.cursor(dictionary=True)
         try:
             cursor.execute(sql, params)
-            return cursor.fetchall()
+            return cursor.fetchall() #show results
         finally:
             cursor.close()
     finally:

@@ -15,7 +15,7 @@ from collection_records import bp as collection_records_bp
 from recycling import bp as recycling_bp
 from reports import bp as reports_bp
 
-app = Flask(__name__)
+app = Flask(__name__) # create flask app
 app.secret_key = token_hex(32)  # Local development key for form messages.
 
 # Keep each management area in its own small module.
@@ -90,7 +90,7 @@ if __name__ == "__main__":
         1.0,
         lambda: webbrowser.open_new_tab(url)
     ).start()
-
+# web run 
     app.run(
         host="127.0.0.1",
         port=5000,
